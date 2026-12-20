@@ -22,7 +22,11 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 139  # the gate's limit for this bounty
+
+
 def main() -> None:
+    assert 1 <= len(ENTRY) <= MAX_CHARS, len(ENTRY)
     os.umask(0o022)
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     # /output is the grader's mount (root-owned, mode 0777): write
